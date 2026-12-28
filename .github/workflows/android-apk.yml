@@ -30,7 +30,9 @@ jobs:
       - name: Import project
         run: godot --headless --editor --path . --quit
       - name: Export APK
-        run: godot --headless --path . --export-debug "Android" build/DAASTAAN.apk
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/DAASTAAN.apk
       - uses: actions/upload-artifact@v4
         with:
           name: DAASTAAN-Android-APK
